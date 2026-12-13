@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klinik Gigi KANiNA — Perawatan Gigi Nyaman & Terpercaya di Yogyakarta</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter untuk tipografi modern dan lembut -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        // Palet Matte Organik & Kalem (Tanpa warna terang/neon/glossy)
+                        sand: {
+                            50: '#FAF9F6',   // Latar utama warm alabaster
+                            100: '#F2EFE9',  // Latar sekunder soft linen
+                            200: '#E5DFD5',  // Border halus
+                            300: '#D3C9BA',
+                            800: '#3D3A35',
+                            900: '#232220',  // Teks utama charcoal hangat
+                        },
+                        sage: {
+                            50: '#F1F5F3',
+                            100: '#DFE8E3',
+                            200: '#C0D2C8',
+                            500: '#5C7C6E',
+                            600: '#476357',  // Aksen utama sage matte
+                            700: '#384F45',
+                            800: '#2A3C34',
+                        },
+                        clay: {
+                            100: '#F3EAE4',
+                            500: '#A67B63',  // Aksen hangat terracotta lembut
+                            600: '#8C634D',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Sistem Animasi Fisika Pegas iOS 27 (Buttery-Smooth 120Hz Spring Physics) */
+        :root {
+            --ios-spring-bouncy: cubic-bezier(0.22, 1.32, 0.36, 1);
+            --ios-spring-smooth: cubic-bezier(0.2, 1.12, 0.32, 1);
+            --ios-fluid-decel: cubic-bezier(0.16, 1, 0.3, 1);
+            --ios-tactile-press: cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #FAF9F6;
+            color: #232220;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* =========================================================
+           LIQUID GLASS SYSTEM (Matte Tinted Optical Glass - Kalem)
+           Ditempatkan secara terkurasi hanya pada elemen mengambang
+           ========================================================= */
+        .liquid-glass {
+            background: linear-gradient(
+                145deg,
+                rgba(250, 249, 246, 0.78) 0%,
+                rgba(242, 239, 233, 0.62) 100%
+            );
+            backdrop-filter: blur(24px) saturate(135%);
+            -webkit-backdrop-filter: blur(24px) saturate(135%);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 
+                0 10px 30px -10px rgba(35, 34, 32, 0.08),
+                inset 0 1px 0.5px rgba(255, 255, 255, 0.85),
+                inset 0 -1px 1px rgba(61, 58, 53, 0.05);
+        }
+
+        .liquid-glass-sage {
+            background: linear-gradient(
+                145deg,
+                rgba(241, 245, 243, 0.82) 0%,
+                rgba(223, 232, 227, 0.68) 100%
+            );
+            backdrop-filter: blur(20px) saturate(130%);
+            -webkit-backdrop-filter: blur(20px) saturate(130%);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 
+                0 8px 24px -8px rgba(71, 99, 87, 0.12),
+                inset 0 1px 0.5px rgba(255, 255, 255, 0.85);
+        }
+
+        .liquid-glass-dark {
+            background: linear-gradient(
+                145deg,
+                rgba(42, 40, 37, 0.86) 0%,
+                rgba(30, 29, 27, 0.82) 100%
+            );
+            backdrop-filter: blur(24px) saturate(140%);
+            -webkit-backdrop-filter: blur(24px) saturate(140%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 
+                0 16px 36px -8px rgba(20, 19, 18, 0.28),
+                inset 0 1px 0.5px rgba(255, 255, 255, 0.22);
+        }
+
+        /* Permukaan Matte Organik untuk Kartu Konten Utama */
+        .matte-card {
+            background-color: #F2EFE9;
+            border: 1px solid rgba(61, 58, 53, 0.08);
+            transition: transform 0.75s var(--ios-spring-bouncy), 
+                        background-color 0.5s var(--ios-fluid-decel),
+                        border-color 0.5s var(--ios-fluid-decel),
+                        box-shadow 0.6s var(--ios-fluid-decel);
+            will-change: transform;
+        }
+
+        .matte-card:hover {
+            transform: translateY(-6px) scale(1.012);
+            background-color: #EFECE5;
+            border-color: rgba(71, 99, 87, 0.25);
+            box-shadow: 0 18px 36px -16px rgba(35, 34, 32, 0.09);
+        }
+
+        .matte-card:active {
+            transform: translateY(-1px) scale(0.992);
+            transition: transform 0.2s var(--ios-tactile-press);
+        }
+
+        /* Tombol Tactile iOS Spring (Responsif & Empuk) */
+        .ios-btn {
+            transition: transform 0.65s var(--ios-spring-bouncy), 
+                        background-color 0.4s var(--ios-fluid-decel),
+                        box-shadow 0.5s var(--ios-fluid-decel),
+                        opacity 0.3s ease;
+            will-change: transform;
+        }
+
+        .ios-btn:hover {
+            transform: scale(1.032) translateY(-1px);
+        }
+
+        .ios-btn:active {
+            transform: scale(0.94) translateY(1px);
+            transition: transform 0.18s var(--ios-tactile-press);
+        }
+
+        /* Animasi Muncul Bertahap (iOS Spatial Spring Reveal) */
+        .ios-reveal {
+            opacity: 0;
+            transform: translateY(34px) scale(0.96);
+            filter: blur(4px);
+            transition: opacity 0.9s var(--ios-fluid-decel), 
+                        transform 1.05s var(--ios-spring-smooth),
+                        filter 0.85s var(--ios-fluid-decel);
+            will-change: opacity, transform, filter;
+        }
+
+        .ios-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0px);
+        }
+
+        /* Animasi Khusus Saat Berpindah Bagian (Section Transition Entrance) */
+        @keyframes iosSectionArrive {
+            0% {
+                opacity: 0.45;
+                transform: translateY(28px) scale(0.975);
+                filter: blur(4px);
+            }
+            65% {
+                opacity: 1;
+                transform: translateY(-4px) scale(1.005);
+                filter: blur(0px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+
+        .section-arriving {
+            animation: iosSectionArrive 0.85s var(--ios-spring-bouncy) both;
+            will-change: transform, opacity, filter;
+        }
+
+        /* Dynamic Island Pill Navigation dengan Morphing saat Scroll */
+        .ios-pill-nav {
+            transition: max-width 0.75s var(--ios-spring-smooth),
+                        padding 0.65s var(--ios-spring-smooth),
+                        transform 0.65s var(--ios-spring-bouncy),
+                        box-shadow 0.5s var(--ios-fluid-decel);
+        }
+
+        .ios-pill-nav.is-scrolled {
+            max-width: 58rem;
+            box-shadow: 
+                0 14px 38px -10px rgba(35, 34, 32, 0.12),
+                inset 0 1px 0.5px rgba(255, 255, 255, 0.9);
+        }
+
+        /* Sliding Liquid Glass Pill untuk Segmented Control Dokter */
+        .segment-pill-slider {
+            position: absolute;
+            top: 6px;
+            bottom: 6px;
+            left: 6px;
+            border-radius: 0.85rem;
+            transition: transform 0.68s var(--ios-spring-bouncy), 
+                        width 0.68s var(--ios-spring-bouncy);
+            will-change: transform, width;
+            z-index: 0;
+        }
+
+        /* Interactive Press & Drag Liquid Glass Lens pada Navigasi Utama (iOS Gesture) */
+        .nav-liquid-pill {
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            left: 0;
+            border-radius: 9999px;
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.92) 0%,
+                rgba(242, 239, 233, 0.78) 100%
+            );
+            backdrop-filter: blur(18px) saturate(140%);
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 
+                0 6px 18px -4px rgba(35, 34, 32, 0.12),
+                inset 0 1px 1px rgba(255, 255, 255, 1),
+                inset 0 -1px 1px rgba(61, 58, 53, 0.06);
+            transition: transform 0.65s var(--ios-spring-bouncy),
+                        width 0.65s var(--ios-spring-bouncy),
+                        scale 0.45s var(--ios-spring-bouncy),
+                        box-shadow 0.4s ease;
+            will-change: transform, width, scale;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Saat ditekan tahan & digeser: Lensa Liquid Glass membesar & mengikuti jari tanpa lag */
+        .nav-liquid-pill.is-dragging {
+            transition: scale 0.35s var(--ios-spring-bouncy),
+                        box-shadow 0.3s ease;
+            scale: 1.07 1.12;
+            box-shadow: 
+                0 12px 28px -4px rgba(71, 99, 87, 0.22),
+                inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+                inset 0 -1px 2px rgba(71, 99, 87, 0.12);
+        }
+
+        /* Modal & Sheet Spring Animation dengan Blur Backdrop */
+        .ios-sheet-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+            transition: opacity 0.5s var(--ios-fluid-decel),
+                        backdrop-filter 0.55s var(--ios-fluid-decel);
+        }
+
+        .ios-sheet-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .ios-sheet-panel {
+            transform: translateY(48px) scale(0.93);
+            opacity: 0;
+            transition: transform 0.78s var(--ios-spring-bouncy), 
+                        opacity 0.45s var(--ios-fluid-decel);
+            will-change: transform, opacity;
+        }
+
+        .ios-sheet-backdrop.active .ios-sheet-panel {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        /* Accordion Smooth Spring Height */
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.68s var(--ios-spring-smooth);
+        }
+        .accordion-item.open .accordion-content {
+            grid-template-rows: 1fr;
+        }
+        .accordion-inner {
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(-6px);
+            transition: opacity 0.45s var(--ios-fluid-decel), transform 0.6s var(--ios-spring-smooth);
+        }
+        .accordion-item.open .accordion-inner {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .accordion-icon {
+            transition: transform 0.65s var(--ios-spring-bouncy);
+        }
+        .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Animasi Floating Halus untuk Elemen Dekoratif Latar */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(0, -14px, 0) scale(1.03); }
+        }
+        .animate-float-slow {
+            animation: gentleFloat 9s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar Matte */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF9F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D3C9BA;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A89E8E;
+        }
+    </style>
+</head>
+<body class="selection:bg-sage-200 selection:text-sand-900 relative">
+
+    <!-- Ambient Organic Backdrop Blobs (Sangat lembut untuk memperkuat efek Liquid Glass) -->
+    <div aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <div class="animate-float-slow absolute -top-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-sage-200/35 blur-3xl"></div>
+        <div class="animate-float-slow absolute top-[38%] -right-28 w-[32rem] h-[32rem] rounded-full bg-clay-100/60 blur-3xl" style="animation-delay: -4s;"></div>
+    </div>
+
+    <!-- Notifikasi Toast Liquid Glass Melayang (Dynamic Island Style) -->
+    <div id="ios-toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 -translate-y-6 scale-90 transition-all duration-600" style="transition-timing-function: var(--ios-spring-bouncy);">
+        <div class="liquid-glass-dark text-sand-50 px-5 py-3 rounded-full text-sm font-medium flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-sage-500 animate-pulse"></span>
+            <span id="ios-toast-text">Nomor berhasil disalin</span>
+        </div>
+    </div>
+
+    <!-- Navigasi Dynamic Pill Melayang (Liquid Glass) -->
+    <header class="fixed top-4 inset-x-0 z-50 px-4 sm:px-6 flex justify-center">
+        <nav id="main-navbar" class="ios-pill-nav liquid-glass w-full max-w-5xl rounded-full px-4 sm:px-6 py-2 flex items-center justify-between">
+            <!-- Brand dengan Maskot & Logo Resmi Klinik Gigi KANiNA -->
+            <a href="#beranda" class="flex items-center gap-2.5 group">
+                <!-- Ikon Maskot Gigi Taring KANiNA (SVG Presisi sesuai Referensi) -->
+                <div class="w-10 h-10 rounded-2xl bg-sand-50 border border-sand-200/90 shadow-xs flex items-center justify-center p-1 transition-transform duration-600 group-hover:scale-110 group-active:scale-95 shrink-0" style="transition-timing-function: var(--ios-spring-bouncy);">
+                    <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Maskot Klinik Gigi KANiNA">
+                        <!-- Kilau Bintang -->
+                        <path d="M12 14L13.5 17.5L17 19L13.5 20.5L12 24L10.5 20.5L7 19L10.5 17.5L12 14Z" fill="#5C7C6E"/>
+                        <circle cx="18" cy="11" r="1.8" fill="#A67B63"/>
+                        <!-- Mahkota Gigi -->
+                        <path d="M21 15C21 11.5 26 9.5 32 9.5C38 9.5 43 11.5 43 15C43 21 41.5 28 40 31H24C22.5 28 21 21 21 15Z" fill="#FAF9F6" stroke="#3D3A35" stroke-width="2.5" stroke-linejoin="round"/>
+                        <!-- Mata & Senyum Maskot -->
+                        <path d="M26 17.5C26.8 16.3 28.2 16.3 29 17.5" stroke="#3D3A35" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M35 17.5C35.8 16.3 37.2 16.3 38 17.5" stroke="#3D3A35" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M25.5 21.5C27.5 25.5 36.5 25.5 38.5 21.5H25.5Z" fill="#A67B63" stroke="#3D3A35" stroke-width="1.8" stroke-linejoin="round"/>
+                        <!-- Akar Gigi Taring (Kuning Matte Hangat) -->
+                        <path d="M24 31H40L33.5 53.5C32.9 55.3 31.1 55.3 30.5 53.5L24 31Z" fill="#DFC16E" stroke="#3D3A35" stroke-width="2.5" stroke-linejoin="round"/>
+                        <!-- Tangan Maskot -->
+                        <path d="M22 33L16 36.5L19.5 40" stroke="#3D3A35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M41.5 31.5L47.5 28" stroke="#3D3A35" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-clay-600 leading-none">Klinik Gigi</span>
+                    <span class="font-display font-extrabold text-sage-700 tracking-tight leading-none text-base sm:text-lg mt-0.5">KANiNA</span>
+                    <span class="text-[8px] uppercase tracking-widest text-clay-600/90 font-semibold mt-0.5 hidden sm:block">Senyum Sehat Keluarga</span>
+                </div>
+            </a>
+
+            <!-- Menu Desktop dengan Interactive Press & Drag Liquid Glass Pill -->
+            <div id="desktop-nav-track" class="hidden md:flex relative items-center gap-1 bg-sand-200/45 p-1 rounded-full border border-white/50 select-none touch-none">
+                <!-- Kapsul Liquid Glass yang bisa ditekan tahan & digeser -->
+                <div id="nav-liquid-indicator" class="nav-liquid-pill"></div>
+
+                <a href="#beranda" data-section="beranda" class="nav-pill-item relative z-10 px-4 py-1.5 rounded-full text-sm font-semibold text-sand-900 transition-colors duration-200">Beranda</a>
+                <a href="#cabang" data-section="cabang" class="nav-pill-item relative z-10 px-4 py-1.5 rounded-full text-sm font-medium text-sand-800 hover:text-sand-900 transition-colors duration-200">3 Cabang</a>
+                <a href="#dokter" data-section="dokter" class="nav-pill-item relative z-10 px-4 py-1.5 rounded-full text-sm font-medium text-sand-800 hover:text-sand-900 transition-colors duration-200">Tim Dokter</a>
+                <a href="#layanan" data-section="layanan" class="nav-pill-item relative z-10 px-4 py-1.5 rounded-full text-sm font-medium text-sand-800 hover:text-sand-900 transition-colors duration-200">Layanan & Estimasi</a>
+                <a href="#kontak" data-section="kontak" class="nav-pill-item relative z-10 px-4 py-1.5 rounded-full text-sm font-medium text-sand-800 hover:text-sand-900 transition-colors duration-200">Kontak</a>
+            </div>
+
+            <!-- Tombol Aksi Cepat -->
+            <div class="flex items-center gap-2">
+                <button onclick="openBookingModal('Maguwo')" class="ios-btn bg-sage-600 hover:bg-sage-700 text-sand-50 text-xs sm:text-sm font-medium px-4 sm:px-5 py-2.5 rounded-full flex items-center gap-2 cursor-pointer shadow-xs">
+                    <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                    <span>Reservasi</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Floating Bottom Liquid Glass Tab Bar khusus HP (Menggantikan Garis Tiga, Bisa Ditekan Tahan & Digeser) -->
+    <div class="fixed bottom-4 inset-x-0 z-50 px-3 md:hidden flex justify-center pointer-events-none">
+        <div id="mobile-nav-track" class="liquid-glass pointer-events-auto relative flex items-center justify-between w-full max-w-md p-1.5 rounded-full select-none touch-none">
+            <!-- Kapsul Liquid Glass yang membesar & mengikuti geseran jari -->
+            <div id="mobile-nav-liquid-pill" class="nav-liquid-pill"></div>
+
+            <a href="#beranda" data-index="0" class="mobile-pill-item relative z-10 flex-1 py-2 px-1 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-sand-900 transition-colors duration-200">
+                <i data-lucide="home" class="w-4 h-4"></i>
+                <span>Beranda</span>
+            </a>
+            <a href="#cabang" data-index="1" class="mobile-pill-item relative z-10 flex-1 py-2 px-1 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-sand-800 transition-colors duration-200">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                <span>Cabang</span>
+            </a>
+            <a href="#dokter" data-index="2" class="mobile-pill-item relative z-10 flex-1 py-2 px-1 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-sand-800 transition-colors duration-200">
+                <i data-lucide="stethoscope" class="w-4 h-4"></i>
+                <span>Dokter</span>
+            </a>
+            <a href="#layanan" data-index="3" class="mobile-pill-item relative z-10 flex-1 py-2 px-1 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-sand-800 transition-colors duration-200">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Layanan</span>
+            </a>
+            <a href="#kontak" data-index="4" class="mobile-pill-item relative z-10 flex-1 py-2 px-1 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-sand-800 transition-colors duration-200">
+                <i data-lucide="phone-call" class="w-4 h-4"></i>
+                <span>Kontak</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="beranda" class="pt-32 pb-16 md:pt-40 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            
+            <!-- Kolom Teks Utama -->
+            <div class="lg:col-span-7 space-y-6 ios-reveal">
+                <div class="liquid-glass-sage inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-sage-800 text-xs sm:text-sm font-medium">
+                    <span class="w-2 h-2 rounded-full bg-sage-600"></span>
+                    <span>Hallo Sahabat KANiNA • Buka Setiap Hari 09.00 – 21.00 WIB</span>
+                </div>
+
+                <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-[3.25rem] text-sand-900 leading-[1.14] tracking-tight">
+                    Perawatan Gigi Nyaman, Tenang, dan Terpercaya di Yogyakarta.
+                </h1>
+
+                <p class="text-sand-800/85 text-base sm:text-lg leading-relaxed max-w-2xl">
+                    Sejak 2015, <strong>Klinik Gigi KANiNA</strong> hadir melayani keluarga Yogyakarta dengan sistem perjanjian teratur tanpa antrean panjang, didukung tenaga dokter gigi profesional di 3 cabang strategis.
+                </p>
+
+                <!-- Tombol Aksi Utama -->
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <button onclick="openBookingModal('Maguwo')" class="ios-btn px-6 py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-sand-50 font-medium text-sm sm:text-base flex items-center gap-2.5 cursor-pointer">
+                        <i data-lucide="calendar-plus" class="w-5 h-5"></i>
+                        <span>Reservasi Jadwal Periksa</span>
+                    </button>
+                    <a href="#cabang" class="ios-btn px-6 py-3.5 rounded-2xl bg-sand-100 hover:bg-sand-200/80 text-sand-900 font-medium text-sm sm:text-base flex items-center gap-2 border border-sand-200">
+                        <i data-lucide="map-pin" class="w-5 h-5 text-sage-600"></i>
+                        <span>Lihat 3 Lokasi Cabang</span>
+                    </a>
+                </div>
+
+                <!-- Statistik Nyata Google Maps -->
+                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-sand-200/80">
+                    <div>
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-sand-900">4.9<span class="text-clay-500 text-xl">/5</span></div>
+                        <p class="text-xs sm:text-sm text-sand-800/75 mt-0.5">Rating 1.590+ Ulasan Google</p>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-sand-900">3 Cabang</div>
+                        <p class="text-xs sm:text-sm text-sand-800/75 mt-0.5">Maguwo, Cebongan, Dongkelan</p>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-sand-900">7 Hari</div>
+                        <p class="text-xs sm:text-sm text-sand-800/75 mt-0.5">Buka Senin – Minggu</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kolom Kartu Visual Matte dengan Floating Liquid Glass HUD -->
+            <div class="lg:col-span-5 space-y-4 ios-reveal" style="transition-delay: 140ms;">
+                <div class="matte-card rounded-3xl p-6 sm:p-7 space-y-5">
+                    <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-sand-200 group">
+                        <img 
+                            src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" 
+                            alt="Ruang Perawatan Klinik Gigi KANiNA Yogyakarta"
+                            onerror="this.src='https://placehold.co/800x600/E5DFD5/3D3A35?text=Klinik+Gigi+KANiNA+Yogyakarta'"
+                            class="w-full h-full object-cover saturate-[0.82] contrast-[0.95] transition-transform duration-1000 group-hover:scale-105"
+                            style="transition-timing-function: var(--ios-fluid-decel);"
+                        >
+                        <!-- Liquid Glass Operational Overlay (Penempatan sangat cocok di atas foto) -->
+                        <div class="liquid-glass absolute bottom-3 left-3 right-3 rounded-2xl p-3.5 flex items-center justify-between transition-transform duration-600 group-hover:-translate-y-0.5" style="transition-timing-function: var(--ios-spring-bouncy);">
+                            <div>
+                                <p class="text-xs font-medium text-sage-800">Status Operasional Hari Ini</p>
+                                <p class="font-display font-bold text-sm text-sand-900">Buka • 09.00 – 21.00 WIB</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-sage-600/15 text-sage-800 border border-sage-600/20 text-xs font-semibold">Aktif</span>
+                        </div>
+                    </div>
+
+                    <!-- Kontak Cepat Langsung -->
+                    <div class="bg-sand-50 rounded-2xl p-4 border border-sand-200/70 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-clay-100 text-clay-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="phone-call" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-sand-800/70">Hotline Pusat (Maguwo)</p>
+                                <p class="font-display font-bold text-sm sm:text-base text-sand-900">0851-0037-1991</p>
+                            </div>
+                        </div>
+                        <button onclick="copyPhone('0851-0037-1991', 'Hotline Pusat Maguwo')" class="ios-btn px-3.5 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 text-sand-900 text-xs font-medium flex items-center gap-1.5 cursor-pointer">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Salin</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SEKSI 3 CABANG RESMI (DATA NYATA GOOGLE MAPS) -->
+    <section id="cabang" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="max-w-2xl mb-12 ios-reveal">
+            <span class="text-xs font-semibold uppercase tracking-widest text-sage-600">Lokasi Terverifikasi Google Maps</span>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-sand-900 mt-2 tracking-tight">
+                3 Cabang Klinik Gigi KANiNA di Yogyakarta
+            </h2>
+            <p class="text-sand-800/80 text-sm sm:text-base mt-3 leading-relaxed">
+                Pilih cabang terdekat dari lokasi Anda di Sleman maupun Bantul. Seluruh cabang buka setiap hari Senin hingga Minggu pukul 09.00 – 21.00 WIB.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Cabang 1: Maguwo (Pusat) -->
+            <article class="matte-card rounded-3xl p-6 flex flex-col justify-between ios-reveal">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-full bg-sage-600 text-sand-50 text-xs font-medium">Cabang Pusat</span>
+                        <div class="flex items-center gap-1 text-xs font-semibold text-sand-900 bg-sand-50 px-2.5 py-1 rounded-full border border-sand-200">
+                            <i data-lucide="star" class="w-3.5 h-3.5 text-clay-500 fill-clay-500"></i>
+                            <span>4.9 (743 ulasan)</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-sand-900">KANiNA Maguwo</h3>
+                        <p class="text-xs text-sage-700 font-medium mt-0.5">Depok, Kabupaten Sleman</p>
+                    </div>
+
+                    <div class="space-y-3 pt-2 text-sm text-sand-800/90">
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-sage-600 shrink-0 mt-1"></i>
+                            <p class="leading-relaxed">Jl. Raya Tajem No. 0.4, RT.05/RW.47, Meguwo, Maguwoharjo, Kec. Depok, Kabupaten Sleman, DIY 55281</p>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="clock" class="w-4 h-4 text-sage-600 shrink-0"></i>
+                            <p>Senin – Minggu: 09.00 – 21.00 WIB</p>
+                        </div>
+                        <div class="flex items-center justify-between bg-sand-50 p-3 rounded-2xl border border-sand-200/80">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="phone" class="w-4 h-4 text-clay-600"></i>
+                                <a href="tel:085100371991" class="font-display font-bold text-sand-900 hover:text-sage-700">0851-0037-1991</a>
+                            </div>
+                            <button onclick="copyPhone('0851-0037-1991', 'KANiNA Maguwo')" class="ios-btn text-xs px-2.5 py-1 rounded-lg bg-sand-100 text-sand-800 font-medium cursor-pointer">Salin</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 pt-6 mt-6 border-t border-sand-200/80">
+                    <a href="https://www.google.com/maps/search/?api=1&query=KLINIK+GIGI+KANINA+MAGUWO" target="_blank" rel="noopener noreferrer" class="ios-btn py-2.5 px-3 rounded-xl bg-sand-50 hover:bg-sand-200/70 text-sand-900 text-xs font-semibold flex items-center justify-center gap-1.5 border border-sand-200">
+                        <i data-lucide="navigation" class="w-3.5 h-3.5 text-sage-600"></i>
+                        <span>Google Maps</span>
+                    </a>
+                    <button onclick="openBookingModal('Maguwo')" class="ios-btn py-2.5 px-3 rounded-xl bg-sage-600 hover:bg-sage-700 text-sand-50 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                        <span>Daftar</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Cabang 2: Cebongan -->
+            <article class="matte-card rounded-3xl p-6 flex flex-col justify-between ios-reveal" style="transition-delay: 110ms;">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-800 text-xs font-medium border border-sage-200">Sleman Barat</span>
+                        <div class="flex items-center gap-1 text-xs font-semibold text-sand-900 bg-sand-50 px-2.5 py-1 rounded-full border border-sand-200">
+                            <i data-lucide="star" class="w-3.5 h-3.5 text-clay-500 fill-clay-500"></i>
+                            <span>4.9 (492 ulasan)</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-sand-900">KANiNA Cebongan</h3>
+                        <p class="text-xs text-sage-700 font-medium mt-0.5">Mlati, Kabupaten Sleman</p>
+                    </div>
+
+                    <div class="space-y-3 pt-2 text-sm text-sand-800/90">
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-sage-600 shrink-0 mt-1"></i>
+                            <p class="leading-relaxed">Jl. Kebon Agung Jl. Cebongan No. Km 4.5, Area Sawah, Tlogoadi, Kec. Mlati, Kabupaten Sleman, DIY 55286</p>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="clock" class="w-4 h-4 text-sage-600 shrink-0"></i>
+                            <p>Senin – Minggu: 09.00 – 21.00 WIB</p>
+                        </div>
+                        <div class="flex items-center justify-between bg-sand-50 p-3 rounded-2xl border border-sand-200/80">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="phone" class="w-4 h-4 text-clay-600"></i>
+                                <a href="tel:085218581993" class="font-display font-bold text-sand-900 hover:text-sage-700">0852-1858-1993</a>
+                            </div>
+                            <button onclick="copyPhone('0852-1858-1993', 'KANiNA Cebongan')" class="ios-btn text-xs px-2.5 py-1 rounded-lg bg-sand-100 text-sand-800 font-medium cursor-pointer">Salin</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 pt-6 mt-6 border-t border-sand-200/80">
+                    <a href="https://www.google.com/maps/search/?api=1&query=KLINIK+GIGI+KANINA+CEBONGAN" target="_blank" rel="noopener noreferrer" class="ios-btn py-2.5 px-3 rounded-xl bg-sand-50 hover:bg-sand-200/70 text-sand-900 text-xs font-semibold flex items-center justify-center gap-1.5 border border-sand-200">
+                        <i data-lucide="navigation" class="w-3.5 h-3.5 text-sage-600"></i>
+                        <span>Google Maps</span>
+                    </a>
+                    <button onclick="openBookingModal('Cebongan')" class="ios-btn py-2.5 px-3 rounded-xl bg-sage-600 hover:bg-sage-700 text-sand-50 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                        <span>Daftar</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Cabang 3: Dongkelan -->
+            <article class="matte-card rounded-3xl p-6 flex flex-col justify-between ios-reveal" style="transition-delay: 220ms;">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-800 text-xs font-medium border border-sage-200">Jogja Selatan</span>
+                        <div class="flex items-center gap-1 text-xs font-semibold text-sand-900 bg-sand-50 px-2.5 py-1 rounded-full border border-sand-200">
+                            <i data-lucide="star" class="w-3.5 h-3.5 text-clay-500 fill-clay-500"></i>
+                            <span>4.9 (361 ulasan)</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-sand-900">KANiNA Dongkelan</h3>
+                        <p class="text-xs text-sage-700 font-medium mt-0.5">Sewon, Kabupaten Bantul</p>
+                    </div>
+
+                    <div class="space-y-3 pt-2 text-sm text-sand-800/90">
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-sage-600 shrink-0 mt-1"></i>
+                            <p class="leading-relaxed">Jl. Bantul Km. 1 (Perempatan Ringroad Dongkelan), Panggungharjo, Kec. Sewon, Kabupaten Bantul, DIY 55188</p>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="clock" class="w-4 h-4 text-sage-600 shrink-0"></i>
+                            <p>Senin – Minggu: 09.00 – 21.00 WIB</p>
+                        </div>
+                        <div class="flex items-center justify-between bg-sand-50 p-3 rounded-2xl border border-sand-200/80">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="phone" class="w-4 h-4 text-clay-600"></i>
+                                <a href="tel:085101371992" class="font-display font-bold text-sand-900 hover:text-sage-700">0851-0137-1992</a>
+                            </div>
+                            <button onclick="copyPhone('0851-0137-1992', 'KANiNA Dongkelan')" class="ios-btn text-xs px-2.5 py-1 rounded-lg bg-sand-100 text-sand-800 font-medium cursor-pointer">Salin</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 pt-6 mt-6 border-t border-sand-200/80">
+                    <a href="https://www.google.com/maps/search/?api=1&query=KLINIK+GIGI+KANINA+DONGKELAN" target="_blank" rel="noopener noreferrer" class="ios-btn py-2.5 px-3 rounded-xl bg-sand-50 hover:bg-sand-200/70 text-sand-900 text-xs font-semibold flex items-center justify-center gap-1.5 border border-sand-200">
+                        <i data-lucide="navigation" class="w-3.5 h-3.5 text-sage-600"></i>
+                        <span>Google Maps</span>
+                    </a>
+                    <button onclick="openBookingModal('Dongkelan')" class="ios-btn py-2.5 px-3 rounded-xl bg-sage-600 hover:bg-sage-700 text-sand-50 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                        <span>Daftar</span>
+                    </button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- SEKSI TIM DOKTER GIGI & TENAGA MEDIS BESERTA GELAR -->
+    <section id="dokter" class="py-16 md:py-24 bg-sand-100/70 border-y border-sand-200/80">
+        <div class="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 ios-reveal">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-sage-600">Tenaga Medis Berizin Resmi (STR & SIP)</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-sand-900 mt-2 tracking-tight">
+                        Dokter Gigi & Staf Medis KANiNA
+                    </h2>
+                    <p class="text-sand-800/80 text-sm sm:text-base mt-2.5 leading-relaxed">
+                        Ditangani langsung oleh tim dokter gigi umum, dokter gigi spesialis, serta perawat gigi berpengalaman dengan pendekatan yang ramah dan edukatif.
+                    </p>
+                </div>
+
+                <!-- iOS Liquid Glass Segmented Control dengan Sliding Pill Indicator -->
+                <div id="doc-segmented-control" class="relative inline-flex p-1.5 rounded-2xl bg-sand-200/75 border border-sand-300/60 self-start md:self-auto" role="tablist">
+                    <!-- Sliding Liquid Glass Pill -->
+                    <div id="segment-slider" class="segment-pill-slider liquid-glass"></div>
+                    
+                    <button onclick="filterDoctors('all', this)" class="doc-filter-btn relative z-10 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-sand-900 transition-colors duration-300 cursor-pointer">Semua</button>
+                    <button onclick="filterDoctors('Maguwo', this)" class="doc-filter-btn relative z-10 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-sand-800 hover:text-sand-900 transition-colors duration-300 cursor-pointer">Maguwo</button>
+                    <button onclick="filterDoctors('Cebongan', this)" class="doc-filter-btn relative z-10 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-sand-800 hover:text-sand-900 transition-colors duration-300 cursor-pointer">Cebongan</button>
+                    <button onclick="filterDoctors('Dongkelan', this)" class="doc-filter-btn relative z-10 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-sand-800 hover:text-sand-900 transition-colors duration-300 cursor-pointer">Dongkelan</button>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Dokter -->
+            <div id="doctors-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Diisi dinamis melalui JavaScript -->
+            </div>
+
+            <!-- Catatan Tim Pendukung -->
+            <div class="mt-8 p-5 rounded-2xl bg-sand-50 border border-sand-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ios-reveal">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-display font-bold text-sm sm:text-base text-sand-900">Didukung 20+ Dokter Gigi & 13 Perawat Gigi Terlatih</h4>
+                        <p class="text-xs sm:text-sm text-sand-800/75 mt-0.5">Jadwal praktik terbagi dalam 3 shift harian (09.00–13.00, 13.00–17.00, 17.00–21.00) untuk memastikan kenyamanan pasien.</p>
+                    </div>
+                </div>
+                <button onclick="openBookingModal('Maguwo')" class="ios-btn px-4 py-2.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 text-xs font-semibold shrink-0 cursor-pointer">
+                    Cek Jadwal Dokter via WA
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKSI LAYANAN & KALKULATOR ESTIMASI PERAWATAN -->
+    <section id="layanan" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="max-w-2xl mb-12 ios-reveal">
+            <span class="text-xs font-semibold uppercase tracking-widest text-sage-600">Layanan Komprehensif & Transparan</span>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-sand-900 mt-2 tracking-tight">
+                Perawatan Gigi & Simulasi Estimasi Biaya
+            </h2>
+            <p class="text-sand-800/80 text-sm sm:text-base mt-3 leading-relaxed">
+                Kami menyediakan berbagai tindakan kesehatan dan estetika gigi dengan standar sterilisasi alat berlapis serta informasi biaya yang jelas sebelum tindakan.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Daftar Layanan (7 Kolom) -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="matte-card rounded-3xl p-5 space-y-3 ios-reveal">
+                    <div class="w-10 h-10 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-sand-900">Scaling & Pembersihan Karang</h3>
+                    <p class="text-xs sm:text-sm text-sand-800/80 leading-relaxed">Pembersihan karang gigi menyeluruh dengan alat ultrasonik minim ngilu untuk mencegah radang gusi dan bau mulut.</p>
+                    <p class="text-xs font-semibold text-sage-700 pt-1">Mulai Rp 150.000</p>
+                </div>
+
+                <div class="matte-card rounded-3xl p-5 space-y-3 ios-reveal" style="transition-delay: 70ms;">
+                    <div class="w-10 h-10 rounded-2xl bg-clay-100 text-clay-600 flex items-center justify-center">
+                        <i data-lucide="layers" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-sand-900">Penambalan Gigi Estetik</h3>
+                    <p class="text-xs sm:text-sm text-sand-800/80 leading-relaxed">Restorasi gigi berlubang menggunakan bahan komposit sewarna gigi asli yang kuat dan natural.</p>
+                    <p class="text-xs font-semibold text-sage-700 pt-1">Mulai Rp 150.000 / gigi</p>
+                </div>
+
+                <div class="matte-card rounded-3xl p-5 space-y-3 ios-reveal" style="transition-delay: 140ms;">
+                    <div class="w-10 h-10 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center">
+                        <i data-lucide="smile" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-sand-900">Perawatan Kawat Gigi (Behel)</h3>
+                    <p class="text-xs sm:text-sm text-sand-800/80 leading-relaxed">Merapikan susunan gigi dan memperbaiki fungsi gigitan (oklusi) dengan pemantauan berkala oleh dokter gigi.</p>
+                    <p class="text-xs font-semibold text-sage-700 pt-1">Konsultasi & Rencana Perawatan</p>
+                </div>
+
+                <div class="matte-card rounded-3xl p-5 space-y-3 ios-reveal" style="transition-delay: 210ms;">
+                    <div class="w-10 h-10 rounded-2xl bg-clay-100 text-clay-600 flex items-center justify-center">
+                        <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-sand-900">Perawatan Saluran Akar & Pencabutan</h3>
+                    <p class="text-xs sm:text-sm text-sand-800/80 leading-relaxed">Penanganan infeksi saraf gigi untuk mempertahankan gigi asli, maupun pencabutan gigi bungsu dengan prosedur aman.</p>
+                    <p class="text-xs font-semibold text-sage-700 pt-1">Mulai Rp 150.000</p>
+                </div>
+
+                <div class="matte-card rounded-3xl p-5 space-y-3 ios-reveal" style="transition-delay: 280ms;">
+                    <div class="w-10 h-10 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center">
+                        <i data-lucide="sun" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-sand-900">Bleaching & Veneer Gigi</h3>
+                    <p class="text-xs sm:text-sm text-sand-800/80 leading-relaxed">Mencerahkan warna gigi secara aman di bawah pengawasan dokter untuk senyum bersih yang tetap terlihat alami.</p>
+                    <p class="text-xs font-semibold text-sage-700 pt-1">Paket Estetika Senyum</p>
+                </div>
+
+                <div class="matte-card rounded-3xl p-5 space-y-3 ios-reveal" style="transition-delay: 350ms;">
+                    <div class="w-10 h-10 rounded-2xl bg-clay-100 text-clay-600 flex items-center justify-center">
+                        <i data-lucide="baby" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-sand-900">Perawatan Gigi Anak</h3>
+                    <p class="text-xs sm:text-sm text-sand-800/80 leading-relaxed">Pendekatan lembut dan sabar agar anak merasa nyaman saat pemeriksaan, pembersihan, maupun perawatan gigi susu.</p>
+                    <p class="text-xs font-semibold text-sage-700 pt-1">Ramah Anak & Keluarga</p>
+                </div>
+            </div>
+
+            <!-- Kalkulator Estimasi Biaya Interaktif (5 Kolom) -->
+            <div class="lg:col-span-5 matte-card rounded-3xl p-6 sm:p-7 space-y-5 ios-reveal sticky top-24">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-semibold text-sage-700 uppercase tracking-wider">Simulasi Interaktif</span>
+                        <h3 class="font-display font-bold text-xl text-sand-900 mt-0.5">Estimasi Biaya Tindakan</h3>
+                    </div>
+                    <div class="w-10 h-10 rounded-2xl bg-sage-600 text-sand-50 flex items-center justify-center">
+                        <i data-lucide="calculator" class="w-5 h-5"></i>
+                    </div>
+                </div>
+
+                <p class="text-xs text-sand-800/75 leading-relaxed">
+                    Pilih rencana perawatan di bawah ini untuk melihat kisaran biaya awal. Biaya pasti akan diinformasikan dokter setelah pemeriksaan klinis.
+                </p>
+
+                <div id="estimator-list" class="space-y-2.5">
+                    <label class="ios-btn flex items-center justify-between p-3.5 rounded-2xl bg-sand-50 border border-sand-200/80 cursor-pointer hover:border-sage-500">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" value="50000" data-name="Konsultasi & Pemeriksaan Umum" class="est-check w-4 h-4 accent-sage-600 rounded" checked>
+                            <span class="text-sm font-medium text-sand-900">Konsultasi & Pemeriksaan</span>
+                        </div>
+                        <span class="text-xs font-semibold text-sand-800">Rp 50.000</span>
+                    </label>
+
+                    <label class="ios-btn flex items-center justify-between p-3.5 rounded-2xl bg-sand-50 border border-sand-200/80 cursor-pointer hover:border-sage-500">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" value="200000" data-name="Scaling Karang Gigi" class="est-check w-4 h-4 accent-sage-600 rounded">
+                            <span class="text-sm font-medium text-sand-900">Scaling Karang Gigi</span>
+                        </div>
+                        <span class="text-xs font-semibold text-sand-800">~Rp 200.000</span>
+                    </label>
+
+                    <label class="ios-btn flex items-center justify-between p-3.5 rounded-2xl bg-sand-50 border border-sand-200/80 cursor-pointer hover:border-sage-500">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" value="225000" data-name="Tambal Gigi Komposit" class="est-check w-4 h-4 accent-sage-600 rounded">
+                            <span class="text-sm font-medium text-sand-900">Tambal Gigi Komposit</span>
+                        </div>
+                        <span class="text-xs font-semibold text-sand-800">~Rp 225.000</span>
+                    </label>
+
+                    <label class="ios-btn flex items-center justify-between p-3.5 rounded-2xl bg-sand-50 border border-sand-200/80 cursor-pointer hover:border-sage-500">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" value="200000" data-name="Pencabutan Gigi Sederhana" class="est-check w-4 h-4 accent-sage-600 rounded">
+                            <span class="text-sm font-medium text-sand-900">Cabut Gigi Sederhana</span>
+                        </div>
+                        <span class="text-xs font-semibold text-sand-800">~Rp 200.000</span>
+                    </label>
+
+                    <label class="ios-btn flex items-center justify-between p-3.5 rounded-2xl bg-sand-50 border border-sand-200/80 cursor-pointer hover:border-sage-500">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" value="1500000" data-name="Bleaching / Pemutihan Gigi" class="est-check w-4 h-4 accent-sage-600 rounded">
+                            <span class="text-sm font-medium text-sand-900">Bleaching Gigi</span>
+                        </div>
+                        <span class="text-xs font-semibold text-sand-800">~Rp 1.500.000</span>
+                    </label>
+                </div>
+
+                <!-- Liquid Glass Sage Total Bar (Cocok sebagai highlight ringkasan) -->
+                <div class="liquid-glass-sage p-4 rounded-2xl flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-sage-800 font-medium">Perkiraan Total Awal</p>
+                        <p id="estimator-total" class="font-display font-bold text-2xl text-sand-900 mt-0.5 transition-transform duration-500" style="transition-timing-function: var(--ios-spring-bouncy);">Rp 50.000</p>
+                    </div>
+                    <button onclick="bookFromEstimator()" class="ios-btn px-4 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-sand-50 text-xs font-semibold cursor-pointer">
+                        Konsultasikan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKSI FAQ (PERTANYAAN UMUM SAHABAT KANINA) -->
+    <section class="py-16 md:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div class="text-center mb-10 ios-reveal">
+            <span class="text-xs font-semibold uppercase tracking-widest text-sage-600">Informasi Pasien</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-sand-900 mt-2">Pertanyaan yang Sering Diajukan</h2>
+        </div>
+
+        <div class="space-y-3 ios-reveal">
+            <div class="accordion-item matte-card rounded-2xl p-5 cursor-pointer" onclick="toggleAccordion(this)">
+                <div class="flex items-center justify-between gap-4">
+                    <h3 class="font-display font-semibold text-sm sm:text-base text-sand-900">Apakah harus membuat janji temu (reservasi) terlebih dahulu?</h3>
+                    <i data-lucide="chevron-down" class="accordion-icon w-5 h-5 text-sand-800 shrink-0"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-inner">
+                        <p class="text-sm text-sand-800/80 pt-3 leading-relaxed">
+                            Sangat disarankan untuk melakukan reservasi terlebih dahulu melalui WhatsApp atau formulir di website ini agar Anda mendapatkan slot jadwal dokter tanpa harus menunggu antrean panjang di ruang tunggu.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item matte-card rounded-2xl p-5 cursor-pointer" onclick="toggleAccordion(this)">
+                <div class="flex items-center justify-between gap-4">
+                    <h3 class="font-display font-semibold text-sm sm:text-base text-sand-900">Apakah Klinik Gigi KANiNA buka pada hari Minggu dan tanggal merah?</h3>
+                    <i data-lucide="chevron-down" class="accordion-icon w-5 h-5 text-sand-800 shrink-0"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-inner">
+                        <p class="text-sm text-sand-800/80 pt-3 leading-relaxed">
+                            Ya, ketiga cabang Klinik Gigi KANiNA (Maguwo, Cebongan, dan Dongkelan) tetap buka pada hari Minggu pukul 09.00 – 21.00 WIB, dan tetap melayani pada sebagian besar hari libur nasional kecuali hari besar tertentu yang diumumkan melalui kanal resmi kami.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item matte-card rounded-2xl p-5 cursor-pointer" onclick="toggleAccordion(this)">
+                <div class="flex items-center justify-between gap-4">
+                    <h3 class="font-display font-semibold text-sm sm:text-base text-sand-900">Metode pembayaran apa saja yang diterima di klinik?</h3>
+                    <i data-lucide="chevron-down" class="accordion-icon w-5 h-5 text-sand-800 shrink-0"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-inner">
+                        <p class="text-sm text-sand-800/80 pt-3 leading-relaxed">
+                            Seluruh cabang KANiNA menggunakan sistem administrasi terkomputerisasi dan menerima pembayaran tunai, kartu debit, kartu kredit, maupun transfer/QRIS.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKSI KONTAK & PUSAT BANTUAN CABANG -->
+    <section id="kontak" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="matte-card rounded-3xl p-6 sm:p-10 lg:p-12 ios-reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-6 space-y-4">
+                    <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-800 text-xs font-semibold">Hubungi Kami Langsung</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-sand-900 tracking-tight">
+                        Siap Membantu Kesehatan Gigi Anda & Keluarga
+                    </h2>
+                    <p class="text-sm sm:text-base text-sand-800/80 leading-relaxed">
+                        Hubungi admin masing-masing cabang Klinik Gigi KANiNA melalui telepon atau WhatsApp untuk informasi jadwal dokter hari ini, konsultasi awal, maupun pendaftaran pasien baru.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <a href="https://lynk.id/informasidanpendaftarankanina" target="_blank" rel="noopener noreferrer" class="ios-btn px-5 py-3 rounded-2xl bg-sand-50 hover:bg-sand-200/70 text-sand-900 text-xs sm:text-sm font-semibold border border-sand-200 flex items-center gap-2">
+                            <i data-lucide="external-link" class="w-4 h-4 text-sage-600"></i>
+                            <span>Portal Info Cebongan</span>
+                        </a>
+                        <a href="https://lynk.id/kaninadongkelan" target="_blank" rel="noopener noreferrer" class="ios-btn px-5 py-3 rounded-2xl bg-sand-50 hover:bg-sand-200/70 text-sand-900 text-xs sm:text-sm font-semibold border border-sand-200 flex items-center gap-2">
+                            <i data-lucide="external-link" class="w-4 h-4 text-sage-600"></i>
+                            <span>Portal Info Dongkelan</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Daftar Nomor Telepon & WhatsApp Semua Cabang -->
+                <div class="lg:col-span-6 space-y-3">
+                    <!-- Kontak Maguwo -->
+                    <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <p class="text-xs font-semibold text-sage-700">KANiNA Maguwo (Pusat — Tajem, Depok)</p>
+                            <p class="font-display font-bold text-lg text-sand-900 mt-0.5">0851-0037-1991</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a href="tel:085100371991" class="ios-btn px-3.5 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 text-sand-900 text-xs font-semibold flex items-center gap-1.5">
+                                <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                                <span>Telepon</span>
+                            </a>
+                            <a href="https://wa.me/6285100371991?text=Hallo%20Admin%20Klinik%20Gigi%20KANiNA%20Maguwo,%20saya%20ingin%20bertanya%20jadwal%20praktik%20dokter." target="_blank" rel="noopener noreferrer" class="ios-btn px-3.5 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-sand-50 text-xs font-semibold flex items-center gap-1.5">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Kontak Cebongan -->
+                    <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <p class="text-xs font-semibold text-sage-700">KANiNA Cebongan (Jl. Kebon Agung, Mlati)</p>
+                            <p class="font-display font-bold text-lg text-sand-900 mt-0.5">0852-1858-1993</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a href="tel:085218581993" class="ios-btn px-3.5 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 text-sand-900 text-xs font-semibold flex items-center gap-1.5">
+                                <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                                <span>Telepon</span>
+                            </a>
+                            <a href="https://wa.me/6285218581993?text=Hallo%20Admin%20Klinik%20Gigi%20KANiNA%20Cebongan,%20saya%20ingin%20bertanya%20jadwal%20praktik%20dokter." target="_blank" rel="noopener noreferrer" class="ios-btn px-3.5 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-sand-50 text-xs font-semibold flex items-center gap-1.5">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Kontak Dongkelan -->
+                    <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <p class="text-xs font-semibold text-sage-700">KANiNA Dongkelan (Jl. Bantul, Sewon)</p>
+                            <p class="font-display font-bold text-lg text-sand-900 mt-0.5">0851-0137-1992</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a href="tel:085101371992" class="ios-btn px-3.5 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 text-sand-900 text-xs font-semibold flex items-center gap-1.5">
+                                <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                                <span>Telepon</span>
+                            </a>
+                            <a href="https://wa.me/6285101371992?text=Hallo%20Admin%20Klinik%20Gigi%20KANiNA%20Dongkelan,%20saya%20ingin%20bertanya%20jadwal%20praktik%20dokter." target="_blank" rel="noopener noreferrer" class="ios-btn px-3.5 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-sand-50 text-xs font-semibold flex items-center gap-1.5">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-sand-200 bg-sand-100/50 pt-12 pb-28 md:pb-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="space-y-1.5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-sand-50 border border-sand-200 flex items-center justify-center p-1">
+                        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 15C21 11.5 26 9.5 32 9.5C38 9.5 43 11.5 43 15C43 21 41.5 28 40 31H24C22.5 28 21 21 21 15Z" fill="#FAF9F6" stroke="#3D3A35" stroke-width="3"/>
+                            <path d="M24 31H40L33.5 53.5C32.9 55.3 31.1 55.3 30.5 53.5L24 31Z" fill="#DFC16E" stroke="#3D3A35" stroke-width="3"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-base text-sand-900">Klinik Gigi KANiNA Yogyakarta</span>
+                        <span class="block text-[10px] uppercase tracking-widest text-clay-600 font-semibold">Senyum Sehat Keluarga</span>
+                    </div>
+                </div>
+                <p class="text-xs text-sand-800/75">Maguwo (Depok) • Cebongan (Mlati) • Dongkelan (Sewon) — Buka Setiap Hari 09.00 – 21.00 WIB</p>
+            </div>
+            <p class="text-xs text-sand-800/70">&copy; 2026 Klinik Gigi KANiNA. Seluruh informasi cabang & kontak berdasarkan data resmi klinik.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL RESERVASI INTERAKTIF (iOS LIQUID GLASS SHEET) -->
+    <div id="booking-modal" class="ios-sheet-backdrop fixed inset-0 z-[70] bg-sand-900/35 flex items-center justify-center p-4">
+        <div class="ios-sheet-panel liquid-glass w-full max-w-lg rounded-[2rem] p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <span class="text-xs font-semibold text-sage-700 uppercase tracking-wider">Pendaftaran Online</span>
+                    <h3 class="font-display font-bold text-xl text-sand-900">Reservasi Janji Temu</h3>
+                </div>
+                <button onclick="closeBookingModal()" class="ios-btn w-9 h-9 rounded-full bg-white/75 hover:bg-white border border-white flex items-center justify-center text-sand-800 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-sand-800 mb-1.5">Pilih Cabang Tujuan</label>
+                    <select id="book-branch" class="w-full p-3 rounded-2xl bg-white/75 border border-white text-sm text-sand-900 font-medium focus:outline-none focus:border-sage-600 transition-colors">
+                        <option value="Maguwo">KANiNA Maguwo (Jl. Raya Tajem, Depok) — 0851-0037-1991</option>
+                        <option value="Cebongan">KANiNA Cebongan (Jl. Kebon Agung, Mlati) — 0852-1858-1993</option>
+                        <option value="Dongkelan">KANiNA Dongkelan (Jl. Bantul, Sewon) — 0851-0137-1992</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-sand-800 mb-1.5">Nama Lengkap Pasien</label>
+                        <input type="text" id="book-name" required placeholder="Contoh: Rina Sari" class="w-full p-3 rounded-2xl bg-white/75 border border-white text-sm text-sand-900 focus:outline-none focus:border-sage-600 transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-sand-800 mb-1.5">Nomor WhatsApp Aktif</label>
+                        <input type="tel" id="book-phone" required placeholder="0812xxxxxxxx" class="w-full p-3 rounded-2xl bg-white/75 border border-white text-sm text-sand-900 focus:outline-none focus:border-sage-600 transition-colors">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-sand-800 mb-1.5">Tanggal Kunjungan</label>
+                        <input type="date" id="book-date" required class="w-full p-3 rounded-2xl bg-white/75 border border-white text-sm text-sand-900 focus:outline-none focus:border-sage-600 transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-sand-800 mb-1.5">Pilihan Shift Waktu</label>
+                        <select id="book-shift" class="w-full p-3 rounded-2xl bg-white/75 border border-white text-sm text-sand-900 focus:outline-none focus:border-sage-600 transition-colors">
+                            <option value="Pagi (09.00 - 13.00 WIB)">Shift Pagi (09.00 – 13.00)</option>
+                            <option value="Siang (13.00 - 17.00 WIB)">Shift Siang (13.00 – 17.00)</option>
+                            <option value="Malam (17.00 - 21.00 WIB)">Shift Malam (17.00 – 21.00)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-sand-800 mb-1.5">Dokter Pilihan (Opsional)</label>
+                    <select id="book-doctor" class="w-full p-3 rounded-2xl bg-white/75 border border-white text-sm text-sand-900 focus:outline-none focus:border-sage-600 transition-colors">
+                        <option value="Dokter Gigi yang Bertugas">Dokter Gigi yang Bertugas</option>
+                        <option value="drg. Carolyna Dewi Ratminto">drg. Carolyna Dewi Ratminto</option>
+                        <option value="drg. Dwi Puspitaningsih">drg. Dwi Puspitaningsih</option>
+                        <option value="drg. Benny Widianto">drg. Benny Widianto</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-sand-800 mb-1.5">Keluhan / Rencana Tindakan</label>
+                    <textarea id="book-note" rows="2" required placeholder="Contoh: Pembersihan karang gigi (scaling) / konsultasi gigi berlubang" class="w-full p-3 rounded-2xl bg-white/75 border border-white text-sm text-sand-900 focus:outline-none focus:border-sage-600 transition-colors"></textarea>
+                </div>
+
+                <button type="submit" class="ios-btn w-full py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-sand-50 font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-sm">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Kirim Reservasi ke WhatsApp Cabang</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Inisialisasi Ikon Lucide
+        lucide.createIcons();
+
+        // =========================================================================
+        // INTERACTIVE PRESS & DRAG LIQUID GLASS NAVIGATION (Desktop & Mobile Dock)
+        // =========================================================================
+        let activeNavIndex = 0;
+        let isAnyNavDragging = false;
+        const navControllers = [];
+
+        function createLiquidNavController(trackId, pillId, itemSelector) {
+            const track = document.getElementById(trackId);
+            const pill = document.getElementById(pillId);
+            const items = Array.from(document.querySelectorAll(itemSelector));
+            if (!track || !pill || items.length === 0) return null;
+
+            let isDragging = false;
+            let dragStartX = 0;
+            let pillStartLeft = 0;
+            let pillWidth = 0;
+
+            function setVisual(index) {
+                items.forEach((item, i) => {
+                    if (i === index) {
+                        item.classList.add('text-sand-900', 'font-semibold');
+                        item.classList.remove('text-sand-800', 'font-medium');
+                    } else {
+                        item.classList.remove('text-sand-900', 'font-semibold');
+                        item.classList.add('text-sand-800', 'font-medium');
+                    }
+                });
+            }
+
+            function snapTo(index) {
+                const target = items[index];
+                if (!target) return;
+                setVisual(index);
+                pill.style.width = `${target.offsetWidth}px`;
+                pill.style.transform = `translate3d(${target.offsetLeft}px, 0, 0)`;
+            }
+
+            track.addEventListener('pointerdown', (e) => {
+                if (e.button !== 0 && e.pointerType === 'mouse') return;
+                isDragging = true;
+                isAnyNavDragging = true;
+                track.setPointerCapture(e.pointerId);
+
+                const currentItem = items[activeNavIndex];
+                pillWidth = currentItem.offsetWidth;
+                pillStartLeft = currentItem.offsetLeft;
+                dragStartX = e.clientX;
+
+                pill.classList.add('is-dragging');
+            });
+
+            track.addEventListener('pointermove', (e) => {
+                if (!isDragging) return;
+                const deltaX = e.clientX - dragStartX;
+                const maxLeft = track.clientWidth - pillWidth - 4;
+                const clampedLeft = Math.max(4, Math.min(maxLeft, pillStartLeft + deltaX));
+                pill.style.transform = `translate3d(${clampedLeft}px, 0, 0)`;
+
+                const pillCenter = clampedLeft + pillWidth / 2;
+                let closestIndex = activeNavIndex;
+                let minDistance = Infinity;
+
+                items.forEach((item, idx) => {
+                    const itemCenter = item.offsetLeft + item.offsetWidth / 2;
+                    const dist = Math.abs(pillCenter - itemCenter);
+                    if (dist < minDistance) {
+                        minDistance = dist;
+                        closestIndex = idx;
+                    }
+                });
+
+                const hoveredItem = items[closestIndex];
+                if (hoveredItem) {
+                    pillWidth = hoveredItem.offsetWidth;
+                    pill.style.width = `${pillWidth}px`;
+                    setVisual(closestIndex);
+                }
+            });
+
+            const endDrag = (e) => {
+                if (!isDragging) return;
+                isDragging = false;
+                isAnyNavDragging = false;
+                pill.classList.remove('is-dragging');
+
+                const trackRect = track.getBoundingClientRect();
+                const pointerRelX = e.clientX - trackRect.left;
+
+                let targetIndex = activeNavIndex;
+                let minDistance = Infinity;
+                items.forEach((item, idx) => {
+                    const itemCenter = item.offsetLeft + item.offsetWidth / 2;
+                    const dist = Math.abs(pointerRelX - itemCenter);
+                    if (dist < minDistance) {
+                        minDistance = dist;
+                        targetIndex = idx;
+                    }
+                });
+
+                syncAllNavsTo(targetIndex);
+
+                const targetLink = items[targetIndex];
+                if (targetLink) {
+                    navigateToSectionWithSpring(targetLink.getAttribute('href'));
+                }
+            };
+
+            track.addEventListener('pointerup', endDrag);
+            track.addEventListener('pointercancel', endDrag);
+
+            items.forEach((item, idx) => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    syncAllNavsTo(idx);
+                    navigateToSectionWithSpring(item.getAttribute('href'));
+                });
+            });
+
+            return { snapTo, items };
+        }
+
+        // Fungsi Perpindahan Bagian dengan Animasi Masuk Pegas iOS (Spring Arrival)
+        function navigateToSectionWithSpring(hashSelector) {
+            const sectionEl = document.querySelector(hashSelector);
+            if (!sectionEl) return;
+
+            // Reset & picu ulang animasi masuk pada bagian tujuan serta elemen di dalamnya
+            sectionEl.classList.remove('section-arriving');
+            const innerReveals = sectionEl.querySelectorAll('.ios-reveal');
+            innerReveals.forEach(el => el.classList.remove('is-visible'));
+
+            void sectionEl.offsetWidth; // Force reflow agar animasi selalu berulang mulus
+
+            sectionEl.scrollIntoView({ behavior: 'smooth' });
+            sectionEl.classList.add('section-arriving');
+
+            innerReveals.forEach((el, idx) => {
+                setTimeout(() => {
+                    el.classList.add('is-visible');
+                }, 80 + idx * 75);
+            });
+        }
+
+        function syncAllNavsTo(index) {
+            activeNavIndex = index;
+            navControllers.forEach(ctrl => {
+                if (ctrl) ctrl.snapTo(index);
+            });
+        }
+
+        const desktopCtrl = createLiquidNavController('desktop-nav-track', 'nav-liquid-indicator', '.nav-pill-item');
+        const mobileCtrl = createLiquidNavController('mobile-nav-track', 'mobile-nav-liquid-pill', '.mobile-pill-item');
+        if (desktopCtrl) navControllers.push(desktopCtrl);
+        if (mobileCtrl) navControllers.push(mobileCtrl);
+
+        // Efek Morphing pada Dynamic Island Navbar saat Scroll + Sinkronisasi Posisi Pill
+        const mainNavbar = document.getElementById('main-navbar');
+        const navItems = Array.from(document.querySelectorAll('.nav-pill-item'));
+        const sectionElements = navItems.map(item => document.querySelector(item.getAttribute('href')));
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 36) {
+                mainNavbar.classList.add('is-scrolled');
+            } else {
+                mainNavbar.classList.remove('is-scrolled');
+            }
+
+            // Otomatis geser kapsul Liquid Glass mengikuti bagian halaman yang sedang dibaca
+            if (!isAnyNavDragging) {
+                const scrollPosition = window.scrollY + 220;
+                let currentSectionIdx = 0;
+                sectionElements.forEach((sec, idx) => {
+                    if (sec && sec.offsetTop <= scrollPosition) {
+                        currentSectionIdx = idx;
+                    }
+                });
+                if (currentSectionIdx !== activeNavIndex) {
+                    syncAllNavsTo(currentSectionIdx);
+                }
+            }
+        }, { passive: true });
+
+        // Data Dokter Gigi & Tenaga Medis Klinik Gigi KANiNA
+        const doctorsData = [
+            {
+                name: "drg. Carolyna Dewi Ratminto",
+                degree: "Dokter Gigi Umum (S.KG., drg.)",
+                role: "Dokter Gigi Praktik",
+                branch: "Maguwo",
+                branchLabel: "KANiNA Maguwo & Cebongan",
+                schedule: "Senin & Selasa (09.00 – 15.00 WIB)",
+                initials: "CD",
+                accent: "bg-sage-100 text-sage-800"
+            },
+            {
+                name: "drg. Dwi Puspitaningsih",
+                degree: "Dokter Gigi Umum (S.KG., drg.)",
+                role: "Dokter Gigi Praktik",
+                branch: "Cebongan",
+                branchLabel: "KANiNA Cebongan & Maguwo",
+                schedule: "Sesuai Jadwal Shift Mingguan",
+                initials: "DP",
+                accent: "bg-clay-100 text-clay-600"
+            },
+            {
+                name: "drg. Benny Widianto",
+                degree: "Dokter Gigi Umum (S.KG., drg.)",
+                role: "Dokter Gigi Praktik",
+                branch: "Dongkelan",
+                branchLabel: "KANiNA Dongkelan",
+                schedule: "Sesuai Jadwal Shift Mingguan",
+                initials: "BW",
+                accent: "bg-sage-100 text-sage-800"
+            },
+            {
+                name: "Tim Dokter Gigi Konservasi & Estetika",
+                degree: "drg. / Sp.KG (Dokter Gigi & Spesialis)",
+                role: "Restorasi, Tambal Estetik & Saluran Akar",
+                branch: "Maguwo",
+                branchLabel: "Seluruh Cabang KANiNA",
+                schedule: "Senin – Minggu (Shift Pagi, Siang, Malam)",
+                initials: "KG",
+                accent: "bg-clay-100 text-clay-600"
+            },
+            {
+                name: "Tim Dokter Gigi Ortodonsia & Bedah Minor",
+                degree: "drg. / Sp.Ort (Dokter Gigi & Spesialis)",
+                role: "Perawatan Kawat Gigi & Odontektomi",
+                branch: "Dongkelan",
+                branchLabel: "Maguwo, Cebongan & Dongkelan",
+                schedule: "Dengan Perjanjian Jadwal",
+                initials: "OR",
+                accent: "bg-sage-100 text-sage-800"
+            },
+            {
+                name: "Tim Perawat Gigi & Asisten Medis",
+                degree: "A.Md.Kes.Gi (Ahli Madya Kesehatan Gigi)",
+                role: "13 Perawat Gigi Berlisensi (STR)",
+                branch: "Cebongan",
+                branchLabel: "Seluruh Cabang KANiNA",
+                schedule: "Setiap Hari 09.00 – 21.00 WIB",
+                initials: "PG",
+                accent: "bg-clay-100 text-clay-600"
+            }
+        ];
+
+        // Render Daftar Dokter dengan animasi pegas iOS berurutan
+        function renderDoctors(filter = 'all') {
+            const grid = document.getElementById('doctors-grid');
+            const filtered = filter === 'all' 
+                ? doctorsData 
+                : doctorsData.filter(d => d.branch === filter || d.branchLabel.includes(filter));
+
+            grid.innerHTML = filtered.map((doc, idx) => `
+                <div class="matte-card rounded-3xl p-6 flex flex-col justify-between" style="animation: fadeSpring 0.72s cubic-bezier(0.22, 1.32, 0.36, 1) ${idx * 65}ms both;">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl ${doc.accent} font-display font-bold text-base flex items-center justify-center shrink-0">
+                                ${doc.initials}
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-sage-700">${doc.degree}</span>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-sand-900 leading-snug">${doc.name}</h3>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 pt-2 border-t border-sand-200/80 text-xs sm:text-sm text-sand-800/85">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="stethoscope" class="w-4 h-4 text-sage-600 shrink-0"></i>
+                                <span>${doc.role}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-sage-600 shrink-0"></i>
+                                <span>${doc.branchLabel}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="clock" class="w-4 h-4 text-clay-600 shrink-0"></i>
+                                <span>${doc.schedule}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-5 mt-5 border-t border-sand-200/80">
+                        <button onclick="openBookingModal('${doc.branch}', '${doc.name}')" class="ios-btn w-full py-2.5 px-4 rounded-xl bg-sand-50 hover:bg-sage-600 hover:text-sand-50 text-sand-900 text-xs font-semibold border border-sand-200 flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
+                            <span>Buat Janji dengan Dokter</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // Keyframe untuk filter dokter (iOS Spatial Pop)
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes fadeSpring {
+                0% { opacity: 0; transform: translateY(22px) scale(0.95); filter: blur(3px); }
+                100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+        // Pergerakan Sliding Liquid Glass Pill pada Segmented Control
+        function moveSegmentSlider(targetBtn) {
+            const slider = document.getElementById('segment-slider');
+            if (!slider || !targetBtn) return;
+            const offsetLeft = targetBtn.offsetLeft - 6;
+            const width = targetBtn.offsetWidth;
+            slider.style.width = `${width}px`;
+            slider.style.transform = `translate3d(${offsetLeft}px, 0, 0)`;
+        }
+
+        // Filter Dokter
+        function filterDoctors(branch, btnElement) {
+            document.querySelectorAll('.doc-filter-btn').forEach(btn => {
+                btn.classList.remove('text-sand-900', 'font-semibold');
+                btn.classList.add('text-sand-800', 'font-medium');
+            });
+            btnElement.classList.add('text-sand-900', 'font-semibold');
+            btnElement.classList.remove('text-sand-800', 'font-medium');
+            
+            moveSegmentSlider(btnElement);
+            renderDoctors(branch);
+        }
+
+        // Kalkulator Estimasi Biaya dengan Pop Animation pada angka total
+        function updateEstimator() {
+            const checks = document.querySelectorAll('.est-check:checked');
+            let total = 0;
+            checks.forEach(c => total += parseInt(c.value, 10));
+            const totalEl = document.getElementById('estimator-total');
+            totalEl.textContent = 'Rp ' + total.toLocaleString('id-ID');
+            
+            // Tactile Spring Bounce saat angka berubah
+            totalEl.style.transform = 'scale(1.08)';
+            setTimeout(() => {
+                totalEl.style.transform = 'scale(1)';
+            }, 180);
+        }
+
+        document.querySelectorAll('.est-check').forEach(el => {
+            el.addEventListener('change', updateEstimator);
+        });
+
+        function bookFromEstimator() {
+            const checks = document.querySelectorAll('.est-check:checked');
+            const items = Array.from(checks).map(c => c.dataset.name);
+            const noteText = items.length > 0 
+                ? `Rencana perawatan: ${items.join(', ')}` 
+                : 'Konsultasi pemeriksaan gigi';
+            openBookingModal('Maguwo', 'Dokter Gigi yang Bertugas', noteText);
+        }
+
+        // Toast Notification Dynamic Island (Tanpa alert)
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('ios-toast');
+            document.getElementById('ios-toast-text').textContent = message;
+            toast.classList.remove('opacity-0', '-translate-y-6', 'scale-90');
+            toast.classList.add('opacity-100', 'translate-y-0', 'scale-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-6', 'scale-90');
+                toast.classList.remove('opacity-100', 'translate-y-0', 'scale-100');
+            }, 2800);
+        }
+
+        // Salin Nomor Telepon dengan Fallback execCommand
+        function copyPhone(number, label) {
+            const tempInput = document.createElement('input');
+            tempInput.value = number;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Nomor ${label} (${number}) disalin`);
+            } catch (err) {
+                showToast(`Hubungi ${label}: ${number}`);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Modal Reservasi
+        function openBookingModal(branch = 'Maguwo', doctor = 'Dokter Gigi yang Bertugas', note = '') {
+            const modal = document.getElementById('booking-modal');
+            document.getElementById('book-branch').value = branch;
+            
+            const docSelect = document.getElementById('book-doctor');
+            const exists = Array.from(docSelect.options).some(opt => opt.value === doctor);
+            docSelect.value = exists ? doctor : 'Dokter Gigi yang Bertugas';
+
+            if (note) {
+                document.getElementById('book-note').value = note;
+            }
+
+            const dateInput = document.getElementById('book-date');
+            if (!dateInput.value) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.value = today;
+                dateInput.min = today;
+            }
+
+            modal.classList.add('active');
+        }
+
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.remove('active');
+        }
+
+        // Tutup modal jika klik backdrop
+        document.getElementById('booking-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeBookingModal();
+        });
+
+        // Submit Reservasi ke WhatsApp Cabang Nyata
+        function submitBooking(e) {
+            e.preventDefault();
+            const branch = document.getElementById('book-branch').value;
+            const name = document.getElementById('book-name').value.trim();
+            const phone = document.getElementById('book-phone').value.trim();
+            const date = document.getElementById('book-date').value;
+            const shift = document.getElementById('book-shift').value;
+            const doctor = document.getElementById('book-doctor').value;
+            const note = document.getElementById('book-note').value.trim();
+
+            const waNumbers = {
+                'Maguwo': '6285100371991',
+                'Cebongan': '6285218581993',
+                'Dongkelan': '6285101371992'
+            };
+
+            const targetWA = waNumbers[branch] || '6285100371991';
+            const message = `Hallo Sahabat KANiNA! Saya ingin mendaftar reservasi pemeriksaan gigi:\n\n` +
+                            `• Cabang: Klinik Gigi KANiNA ${branch}\n` +
+                            `• Nama Pasien: ${name}\n` +
+                            `• No. WhatsApp: ${phone}\n` +
+                            `• Tanggal: ${date}\n` +
+                            `• Shift Waktu: ${shift}\n` +
+                            `• Pilihan Dokter: ${doctor}\n` +
+                            `• Keluhan/Tindakan: ${note}\n\n` +
+                            `Mohon konfirmasi ketersediaan jadwalnya. Terima kasih.`;
+
+            const waUrl = `https://wa.me/${targetWA}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            closeBookingModal();
+            showToast(`Mengarahkan ke WhatsApp KANiNA ${branch}...`);
+        }
+
+        // Toggle Accordion FAQ
+        function toggleAccordion(item) {
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('open'));
+            if (!isOpen) {
+                item.classList.add('open');
+            }
+        }
+
+        // Intersection Observer untuk Animasi Spring Reveal saat Scroll (Bidirectional)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -40px 0px',
+            threshold: 0.08
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, observerOptions);
+
+        window.addEventListener('DOMContentLoaded', () => {
+            // Render awal daftar dokter
+            renderDoctors('all');
+            if (desktopCtrl) desktopCtrl.snapTo(0);
+            if (mobileCtrl) mobileCtrl.snapTo(0);
+            
+            // Inisialisasi posisi awal sliding slider filter dokter
+            const firstFilterBtn = document.querySelector('.doc-filter-btn');
+            if (firstFilterBtn) moveSegmentSlider(firstFilterBtn);
+
+            // Observasi elemen ios-reveal
+            document.querySelectorAll('.ios-reveal').forEach(el => {
+                revealObserver.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
